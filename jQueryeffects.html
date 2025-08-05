@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JQuery Effects</title>
+    <style>
+        #beginner {
+            background-color: #11a7da;
+            display: inline-block;
+            font-size: 16px;
+            padding: 10px 20px;
+            border-radius: 12px;
+        }
+
+        /* Blue */
+        #advanced {
+            background-color: #f44336;
+            display: inline-block;
+            font-size: 16px;
+            padding: 10px 20px;
+            border-radius: 12px;
+        }
+
+        /* Red */
+
+        #panel,
+        #flip {
+            padding: 5px;
+            text-align: center;
+            background-color: rgb(28, 238, 227);
+            border: solid 1px #c3c3c3;
+        }
+
+        #panel {
+            padding: 50px;
+            display: none;
+            background-color: rgb(192, 114, 228);
+        }
+    </style>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $("#b").hide();
+            $("#a").hide();
+        });
+
+        $(document).ready(function () {
+            $("#beginner").click(function () {
+                $("#b").css("backgroundColor", "khaki");
+                //  $("#b").show();
+                $("#b").fadeIn(2000);
+                $("#a").hide();
+            });
+        });
+
+        $(document).ready(function () {
+            $("#advanced").click(function () {
+                $("#a").css("backgroundColor", "yellow"); // dom css
+                // $("#a").show();
+                $("#a").fadeIn(2000);  // fade effects
+                $("#b").hide();  // display effects
+            });
+        });
+
+        $(document).ready(function () {
+            $("#flip").click(function () {
+                $("#panel").slideToggle(); //jquery Effect 
+            });
+        });  
+    </script>
+</head>
+
+<body>
+    <h2>Coforge Training</h2>
+    <p>Select Courses</p>
+    <div id="b">
+        <h3>Beginner Courses</h3>
+        <ul>
+            <li>Core Java</li>
+            <li>Java Script</li>
+        </ul>
+    </div>
+
+    <div id="a">
+        <h3>Advanced Courses</h3>
+        <ul>
+            <li>Servlet</li>
+            <li>JSP</li>
+            <li>Hibernate</li>
+        </ul>
+    </div>
+
+    <button id="beginner">Beginner Courses</button>
+    <button id="advanced">Advanced Courses</button>
+    <br><br><br>
+    <div id="flip">Click here for Early Registration</div>
+    <div id="panel">Send a mail
+</body>
+
+</html>

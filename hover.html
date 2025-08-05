@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Executing a function on hover event in jquery</title>
+    <style type="text/css">
+        p {
+            padding: 20px;
+            font: 20px sans-serif;
+            background: rgb(240, 231, 231);
+        }
+
+        p.highlight {
+            background: rgb(196, 130, 202);
+            color: blue;
+            font: 42px arial;
+        }
+    </style>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("p").hover(function () {
+                $(this).addClass("highlight");
+            }, function () {
+                $(this).removeClass("highlight");
+            });
+        });
+    </script>
+</head>
+
+<body>
+
+    <p>Place on me.</p>
+    <p>Place mouse pointer on me.</p>
+    <p>Place mouse pointer on me.</p>
+</body>
+
+</html>

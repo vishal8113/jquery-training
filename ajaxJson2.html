@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Load JSON Data</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $.getJSON('product.json', function (data, status, xhr) {
+                var table =
+                    $("<table border=1><tr><th>Product</th><th>Color</th><th>Price</th></tr>");
+                var tr;
+                for (var i = 0; i < data.length; i++) {
+                    tr = $("<tr>");
+                    tr.append("<td>" + data[i].Product + "</td>");
+                    tr.append("<td>" + data[i].color + "</td>");
+                    tr.append("<td>" + data[i].Price + "</td>");
+                    tr.append("</tr>");
+                    table.append(tr);
+                }
+                table.append("</table>");
+                $("#productJson").html(table);
+            });
+        });
+    </script>
+</head>
+
+<body>
+    <h1>Products List loaded through JSON Data</h1>
+    <div id="productJson" style="color: forestgreen;">
+
+    </div>
+</body>
+
+</html>
